@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sayac - KINETIC</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#818cf8",
+                    "error-container": "#93000a",
+                    "tertiary-container": "#f06b6b",
+                    "surface-container": "#171f33",
+                    "on-primary-fixed": "#000767",
+                    "secondary-fixed": "#6dfe9c",
+                    "on-error": "#690005",
+                    "on-secondary-container": "#003e1c",
+                    "on-tertiary": "#670211",
+                    "on-error-container": "#ffdad6",
+                    "background": "#0b1326",
+                    "primary-fixed-dim": "#bdc2ff",
+                    "surface-container-lowest": "#060e20",
+                    "surface-bright": "#31394d",
+                    "inverse-primary": "#4953bc",
+                    "on-primary": "#131e8c",
+                    "surface-container-high": "#222a3d",
+                    "inverse-on-surface": "#283044",
+                    "tertiary": "#ffb3b0",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed-variant": "#881d24",
+                    "on-primary-fixed-variant": "#2f3aa3",
+                    "tertiary-fixed": "#ffdad8",
+                    "surface-tint": "#bdc2ff",
+                    "outline-variant": "#454653",
+                    "on-secondary-fixed-variant": "#005227",
+                    "on-surface": "#dae2fd",
+                    "secondary-container": "#00b55d",
+                    "outline": "#908f9e",
+                    "on-background": "#dae2fd",
+                    "surface-container-highest": "#2d3449",
+                    "on-secondary": "#003919",
+                    "primary-fixed": "#e0e0ff",
+                    "on-secondary-fixed": "#00210c",
+                    "secondary": "#4de082",
+                    "secondary-fixed-dim": "#4de082",
+                    "on-surface-variant": "#c6c5d5",
+                    "inverse-surface": "#dae2fd",
+                    "surface": "#0b1326",
+                    "on-tertiary-fixed": "#410006",
+                    "on-tertiary-container": "#63000f",
+                    "on-primary-container": "#101b8a",
+                    "surface-container-low": "#131b2e",
+                    "tertiary-fixed-dim": "#ffb3b0",
+                    "surface-dim": "#0b1326",
+                    "primary": "#bdc2ff",
+                    "surface-variant": "#2d3449"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface-dim text-on-surface antialiased min-h-screen flex flex-col pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 sticky bg-slate-950/80 backdrop-blur-xl bg-slate-900/50 shadow-[0_20px_40px_rgba(11,19,38,0.8)] z-50">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold tracking-tighter text-slate-100 font-['Inter'] tracking-tight">KINETIC</span>
+</div>
+<!-- Web Nav (Hidden on Mobile) -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-indigo-400 font-bold hover:text-indigo-300 transition-colors duration-300 active:scale-95 transition-transform" href="#">Counter</a>
+<a class="text-slate-500 hover:text-indigo-300 transition-colors duration-300 active:scale-95 transition-transform" href="#">History</a>
+<a class="text-slate-500 hover:text-indigo-300 transition-colors duration-300 active:scale-95 transition-transform" href="#">Insights</a>
+</nav>
+<button class="text-indigo-400 hover:text-indigo-300 transition-colors duration-300 active:scale-95 transition-transform p-2 rounded-full hover:bg-surface-bright flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="light_mode">light_mode</span>
+</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center p-6 w-full max-w-screen-xl mx-auto md:grid md:grid-cols-12 md:gap-12 md:items-start md:mt-12">
+<!-- Counter Hero Section -->
+<section class="flex flex-col items-center justify-center w-full md:col-span-8 md:h-full bg-surface-container-high rounded-xl p-12 md:p-24 shadow-[0_40px_80px_rgba(11,19,38,0.6)] relative overflow-hidden">
+<!-- Ambient Glow -->
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/10 to-transparent opacity-50 pointer-events-none"></div>
+<div class="flex flex-col items-center justify-center relative z-10">
+<h2 class="text-on-surface-variant font-medium text-sm tracking-[0.1em] uppercase mb-8">Current Count</h2>
+<!-- The Number -->
+<div class="text-[8rem] md:text-[12rem] font-bold leading-none tracking-tight text-transparent bg-clip-text bg-gradient-to-br from-primary to-primary-container mb-16 drop-shadow-[0_10px_20px_rgba(189,194,255,0.15)]">
+                    42
+                </div>
+<!-- Controls -->
+<div class="flex items-center gap-8 md:gap-12">
+<button class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-surface-container-lowest flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-bright transition-all shadow-[0_10px_30px_rgba(11,19,38,0.5)] active:scale-95 group">
+<span class="material-symbols-outlined text-3xl group-hover:scale-110 transition-transform" data-icon="remove">remove</span>
+</button>
+<button class="w-24 h-24 md:w-32 md:h-32 rounded-full bg-gradient-to-br from-secondary to-secondary-container flex items-center justify-center text-on-secondary shadow-[0_20px_40px_rgba(77,224,130,0.3)] hover:shadow-[0_20px_50px_rgba(77,224,130,0.5)] transition-all active:scale-95 group relative overflow-hidden">
+<div class="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-5xl md:text-6xl group-hover:scale-110 transition-transform" data-icon="add" style="font-variation-settings: 'wght' 700;">add</span>
+</button>
+<button aria-label="Reset" class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-surface-container-lowest flex items-center justify-center text-on-surface-variant hover:text-error hover:bg-surface-bright transition-all shadow-[0_10px_30px_rgba(11,19,38,0.5)] active:scale-95 group">
+<span class="material-symbols-outlined text-3xl group-hover:rotate-180 transition-transform duration-500" data-icon="refresh">refresh</span>
+</button>
+</div>
+</div>
+</section>
+<!-- History Section (Bento Grid Style) -->
+<aside class="w-full mt-12 md:mt-0 md:col-span-4 flex flex-col gap-6">
+<div class="bg-surface-container-low rounded-xl p-6 shadow-[0_20px_40px_rgba(11,19,38,0.5)] flex flex-col h-full">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-on-surface font-bold text-xl tracking-tight">Recent Activity</h3>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="history">history</span>
+</div>
+<div class="flex flex-col gap-4">
+<!-- History Item 1 -->
+<div class="bg-surface-container-lowest rounded-lg p-4 flex items-center justify-between group hover:bg-surface-bright transition-colors cursor-default">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface font-medium text-sm">Artır: 41 → 42</span>
+<span class="text-on-surface-variant text-xs mt-0.5">14:20:05</span>
+</div>
+</div>
+</div>
+<!-- History Item 2 -->
+<div class="bg-surface-container-lowest rounded-lg p-4 flex items-center justify-between group hover:bg-surface-bright transition-colors cursor-default">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface font-medium text-sm">Artır: 40 → 41</span>
+<span class="text-on-surface-variant text-xs mt-0.5">14:19:30</span>
+</div>
+</div>
+</div>
+<!-- History Item 3 -->
+<div class="bg-surface-container-lowest rounded-lg p-4 flex items-center justify-between group hover:bg-surface-bright transition-colors cursor-default">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-sm" data-icon="remove">remove</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface font-medium text-sm">Azalt: 41 → 40</span>
+<span class="text-on-surface-variant text-xs mt-0.5">14:18:15</span>
+</div>
+</div>
+</div>
+<!-- History Item 4 -->
+<div class="bg-surface-container-lowest rounded-lg p-4 flex items-center justify-between group hover:bg-surface-bright transition-colors cursor-default">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface font-medium text-sm">Artır: 40 → 41</span>
+<span class="text-on-surface-variant text-xs mt-0.5">14:15:00</span>
+</div>
+</div>
+</div>
+<!-- History Item 5 -->
+<div class="bg-surface-container-lowest rounded-lg p-4 flex items-center justify-between group hover:bg-surface-bright transition-colors cursor-default">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="refresh">refresh</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface font-medium text-sm">Sıfırla: 125 → 0</span>
+<span class="text-on-surface-variant text-xs mt-0.5">12:00:00</span>
+</div>
+</div>
+</div>
+</div>
+<button class="mt-6 w-full py-3 rounded-lg border border-outline-variant/20 text-on-surface-variant hover:text-on-surface hover:bg-surface-bright transition-colors text-sm font-medium uppercase tracking-wider">
+                    View Full History
+                </button>
+</div>
+</aside>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-slate-900/90 backdrop-blur-2xl no-border tonal-shift shadow-[0_-10px_30px_rgba(0,0,0,0.5)] rounded-t-2xl">
+<a class="flex flex-col items-center justify-center text-indigo-400 bg-indigo-500/10 rounded-xl px-4 py-1 hover:bg-slate-800 transition-all active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="add_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-[0.05em] font-medium">Counter</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:bg-slate-800 transition-all active:scale-90 transition-all duration-200 px-4 py-1 rounded-xl" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="history">history</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-[0.05em] font-medium">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:bg-slate-800 transition-all active:scale-90 transition-all duration-200 px-4 py-1 rounded-xl" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="analytics">analytics</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-[0.05em] font-medium">Insights</span>
+</a>
+</nav>
+</body></html>

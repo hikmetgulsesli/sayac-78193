@@ -1,0 +1,255 @@
+# Ürün Gereksinimleri Dokümanı (PRD)
+## Proje: sayac-78193 — Sayac Uygulaması
+
+---
+
+## 1. Genel Bakış
+
+**sayac-78193**, kullanıcıların basit bir sayı sayacı üzerinden değer artırma, azaltma ve sıfırlama işlemleri yapabilecekleri modern bir web uygulamasıdır. React 18, Vite, Tailwind CSS ve TypeScript ile geliştirilmiş olup tarayıcıda localStorage üzerinden veri kalıcılığı sağlar. Son beş adımda yapılan sayı değişiklikleri tarihçe listesinde tutulur. Türkçe kullanıcı arayüzüne sahip olan uygulama, açık ve koyu tema seçenekleri sunar ve WCAG 2.1 AA erişilebilirlik standartlarına tam uyumlu şekilde tasarlanmıştır. Mobil cihazlarda 320px'den desktop 1920px'e kadar tüm ekran boyutlarında sorunsuz çalışır.
+
+---
+
+## 2. Hedefler
+
+1. **Kullanım Kolaylığı**: Kullanıcılar birinci ziyarette bile nasıl çalıştığını anlayabilmeli.
+2. **Veri Kalıcılığı**: Sayılan değer ve geçmiş tarayıcı kapatılsa bile localStorage sayesinde korunmalı.
+3. **Geçmiş Takibi**: Son beş adımda yapılan tüm değişiklikler zaman damgasıyla birlikte liste halinde görüntülenebilmeli.
+4. **Tema Desteği**: Kullanıcı açık (light) ve koyu (dark) tema arasında geçiş yapabilmeli.
+5. **Erişilebilirlik (WCAG 2.1 AA)**: Klavye navigasyonu tam destekli, ARIA etiketleri ile ekran okuyucu uyumlu.
+6. **Mobil Uyum**: Dokunmatik cihazlarda parmakla rahat kullanılabilir, butonlar minimum 44x44px touch hedefi büyüklüğünde.
+
+---
+
+## 3. Tech Stack Detayı
+
+- **Framework**: React 18.3.x (fonksiyonel bileşenler + Hooks)
+- **Build**: Vite 5.x
+- **Styling**: Tailwind CSS 3.x
+- **State**: useState + useReducer
+- **Storage**: localStorage API
+- **Routing**: React Router DOM 6.x (tek sayfa, sadece kök route)
+
+---
+
+## 4. Fonksiyonel Gereksinimler
+
+### 4.1 Sayı Sayacı
+- Başlangıç değeri: 0 (localStorage'da değer varsa yükle)
+- Arttırma: "+1" butonu counter'ı 1 artırır
+- Azaltma: "-1" butonu counter'ı 1 azaltır
+- Sıfırlama: "Sıfırla" butonu counter'ı 0'a getirir
+- Hata durumu: localStorage hatasında konsol log, 0 ile devam
+
+### 4.2 Geçmiş Listesi
+- Son beş adım liste halinde, en yeni en üstte
+- Format: "Artır: 5 → 6", "Azalt: 10 → 9", "Sıfırla: 7 → 0"
+- Zaman damgası: "HH:mm:ss" formatı
+- Limit: 5 giriş, FIFO
+
+### 4.3 Tema Degistirici
+- localStorage'da saklanır
+- Varsayılan: tarayıcı dark mode tercihi veya light
+- Toggle ile geçiş
+
+### 4.4 Erişilebilirlik (WCAG 2.1 AA)
+- Klavye navigasyonu: Tab/Enter/Space
+- ARIA: aria-live polite, aria-label
+- Kontrast: >= 4.5:1
+- Focus: 2px offset outline
+- Touch: >= 44x44px
+
+### 4.5 Mobil Uyum
+- 320px - 1920px responsive
+- Mobilde tek kolon, 768px+ yan yana butonlar
+
+---
+
+## 5. Veri Modeli
+
+```typescript
+interface CounterState {
+  value: number;
+  history: HistoryEntry[];
+}
+
+interface HistoryEntry {
+  action: 'artir' | 'azalt' | 'sifirla';
+  previousValue: number;
+  newValue: number;
+  timestamp: string;
+}
+
+type TemaTercihi = 'light' | 'dark';
+```
+
+### localStorage Anahtarları
+| Anahtar | Tip |
+|---------|-----|
+| sayac_deger | number |
+| sayac_gecmis | HistoryEntry[] |
+| sayac_tema | TemaTercihi |
+
+---
+
+## 6. UI/UX Gereksinimler
+
+### 6.1 Design System
+
+#### Aesthetic: Playful + Minimal
+
+#### Renk Paleti
+
+**Açık Tema:**
+| Rol | Hex |
+|-----|-----|
+| Primary | #6366f1 |
+| Primary Hover | #4f46e5 |
+| Secondary | #64748b |
+| Background | #f8fafc |
+| Surface | #ffffff |
+| Text | #1e293b |
+| Border | #e2e8f0 |
+| Success | #22c55e |
+| Error | #ef4444 |
+| Warning | #f59e0b |
+
+**Koyu Tema:**
+| Rol | Hex |
+|-----|-----|
+| Primary | #818cf8 |
+| Primary Hover | #a5b4fc |
+| Secondary | #94a3b8 |
+| Background | #0f172a |
+| Surface | #1e293b |
+| Text | #f1f5f9 |
+| Border | #334155 |
+| Success | #4ade80 |
+| Error | #f87171 |
+| Warning | #fbbf24 |
+
+#### Tipografi
+- Font: Inter (Google Fonts)
+- Heading: Inter-700
+- Body: Inter-400
+- Button: Inter-500
+
+#### Icon Library
+Lucide React (saydam ikonlar, tutarlı stroke)
+
+### 6.2 Spacing & Components
+
+| Isim | Deger |
+|------|-------|
+| xs | 4px |
+| sm | 8px |
+| md | 16px |
+| lg | 24px |
+| xl | 32px |
+| 2xl | 48px |
+
+- Border radius: Buttons rounded-lg (8px), Card rounded-xl (12px)
+- Shadow: shadow-card (light/dark variants)
+
+---
+
+## 7. Non-Functional Requirements
+
+### 7.1 Performans
+- İlk yükleme < 1.5 saniye
+- Bundle hedefi < 100KB gzipped JS
+- Etkileşimler anında (< 50ms)
+
+### 7.2 Erişilebilirlik
+- Tab/Shift+Tab navigasyonu
+- ARIA live region
+- Kontrast oranı >= 4.5:1
+- Focus state görünür
+- Touch hedefleri >= 44x44px
+
+### 7.3 Tarayıcı Desteği
+- Desktop: Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
+- Mobil: iOS Safari 14+, Android Chrome 90+
+- Responsive: 320px - 1920px+
+
+---
+
+## 8. Proje Yapısı
+
+```
+sayac-78193/
+├── public/
+│   └── vite.svg
+├── src/
+│   ├── components/
+│   │   ├── Counter.tsx
+│   │   ├── CounterButton.tsx
+│   │   ├── HistoryList.tsx
+│   │   ├── ThemeToggle.tsx
+│   │   └── Header.tsx
+│   ├── hooks/
+│   │   ├── useCounter.ts
+│   │   ├── useHistory.ts
+│   │   └── useTheme.ts
+│   ├── types/
+│   │   └── index.ts
+│   ├── utils/
+│   │   └── storage.ts
+│   ├── App.tsx
+│   ├── App.css
+│   └── main.tsx
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+├── tailwind.config.js
+└── postcss.config.js
+```
+
+---
+
+## 9. Window State
+
+```typescript
+window.app = {
+  state: 'idle',
+  counter: {
+    value: 0,
+    history: [],
+    theme: 'light'
+  },
+  version: '1.0.0'
+}
+```
+
+---
+
+## 10. Ekranlar
+
+| # | Ekran Adı | Tür | Açıklama |
+|---|-----------|-----|----------|
+| 1 | Ana Sayfa | main | Sayac degeri, artir/azalt/sifirla butonlari, gecmis, tema toggle |
+| 2 | Bos Gecmis Durumu | empty-state | "Henüz işlem yapılmadı" mesaji |
+| 3 | Mobil Gorunum | responsive | 320-767px tek kolon responsive hali |
+
+---
+
+## 11. Kullanıcı Akışı
+
+1. Sayfa acilir → tema ve counter degeri localStorage'dan yuklenir
+2. +1 tiklanir → counter artar, history guncellenir, localStorage yazilir
+3. -1 tiklanir → counter azalir, history guncellenir, localStorage yazilir
+4. Sifirla tiklanir → counter 0 olur, history guncellenir
+5. Tema tiklanir → tema degisir, localStorage yazilir
+6. Sayfa kapatilir → localStorage korunur
+7. Sayfa yeniden acilir → onceki durum geri yuklenir
+
+Generate a SEPARATE screen design for EVERY page, view, modal, dialog, tab panel, and settings screen described in this PRD. Do NOT skip ANY screen — even if it seems minor.
+
+MANDATORY SCREENS:
+- If the PRD mentions "settings" or "ayarlar" → generate a Settings screen
+- If the PRD mentions tabs or bottom navigation → generate EACH tab view as a separate screen
+- If the PRD mentions modals (statistics, help, share, confirmation) → generate each as a separate screen
+- If the PRD mentions error states, empty states, loading states → generate those too
+- Generate at least as many screens as there are distinct views/pages/modals in the PRD
+
+All visible text must be in Turkish. Use a dark, modern theme.
